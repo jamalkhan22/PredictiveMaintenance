@@ -1,10 +1,5 @@
 __pycache__/
 *.py[cod]
 .venv/
-venv/
 .env
-*.joblib
-*.pkl
-data/
 .pytest_cache/
-.DS_Store
