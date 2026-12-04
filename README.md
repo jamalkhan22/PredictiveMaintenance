@@ -15,9 +15,18 @@ Five metrics: temperature (°C), vibration (mm/s), pressure (bar), current (A), 
 5. `app/alerts.py` sends a webhook or SMTP email when probability is at least 0.70 (five-minute cooldown).
 6. Dockerfiles and `docker-compose.yml` containerize the model API and dashboard.
 
+| Assignment requirement | Project implementation |
+|---|---|
+| Streaming sensor data or simulated generator; 5 metrics | Dashboard simulator + `scripts/simulate_stream.py`; five metrics |
+| Binary classifier for failure in 24 hours | Random Forest in `scripts/train_model.py`; labeled target |
+| Real-time dashboard | Streamlit dashboard with live readings, probability, trends and alerts |
+| Email/SMS/webhook alert over threshold | SMTP or webhook adapter in `app/alerts.py` |
+| Docker containers and deployment runbook | `Dockerfile.api`, `Dockerfile.dashboard`, `docker-compose.yml`, this README |
+
 ## Requirements
 Docker Desktop + Docker Compose, or Python 3.11+.
 
-## Runbook A: Docker
+## Runbook A: Docker (recommended)
+From the project directory:
 ```bash
 docker compose up --build
