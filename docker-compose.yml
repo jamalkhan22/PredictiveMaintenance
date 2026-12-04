@@ -1,0 +1,25 @@
+services:
+  model-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    ports: ["8501:8501"]
+    environment:
+      MODEL_API_URL: http://model-api:8000
+      ALERT_THRESHOLD: "0.7"
+      REFRESH_SECONDS: "3"
+      # Optional: ALERT_WEBHOOK_URL, or SMTP_HOST/SMTP_PORT/SMTP_USER/SMTP_PASSWORD/SMTP_FROM/ALERT_TO
+    depends_on:
+      model-api:
+        condition: service_healthy
